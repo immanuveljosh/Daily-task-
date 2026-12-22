@@ -1,0 +1,13 @@
+node_modules
+dist
+.DS_Store
+
+# Settings and secrets
+.env
+.env.*
+!.env.example
+*.local
+.vercel
+
+# Google service account key files
+*service-account*.json

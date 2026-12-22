@@ -1,0 +1,126 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/ibm-plex-sans';
+
+:root {
+  color-scheme: light;
+  --page: #f4f6f8;
+  --surface: #ffffff;
+  --sunken: #eaeef2;
+  --line: #d9dfe6;
+  --line-strong: #7d8a99;
+  --ink: #131a24;
+  --muted: #526071;
+  --brand: #1d4ed8;
+  --brand-hover: #1a41b4;
+  --brand-ink: #1d4ed8;
+  --brand-soft: #e6edfd;
+  --profit: #146c34;
+  --profit-soft: #e3f4e9;
+  --profit-fill: #15803d;
+  --loss: #b91c1c;
+  --loss-soft: #fdeaea;
+  --score-full: #15803d;
+  --loss-fill: #dc2626;
+  --warn: #855000;
+  --warn-soft: #fdf0d8;
+  --danger: #b91c1c;
+  --danger-hover: #991616;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #0d1116;
+  --surface: #161b22;
+  --sunken: #212933;
+  --line: #2c3542;
+  --line-strong: #738196;
+  --ink: #e8ecf1;
+  --muted: #a0abba;
+  --brand: #2f62e0;
+  --brand-hover: #4274ee;
+  --brand-ink: #92b2ff;
+  --brand-soft: #1c2a4a;
+  --profit: #55cf8e;
+  --profit-soft: #15301f;
+  --profit-fill: #30b872;
+  --loss: #ff8a8a;
+  --loss-soft: #3a1c1e;
+  --score-full: #1c7a47;
+  --loss-fill: #dc4a4a;
+  --warn: #f0b75a;
+  --warn-soft: #362810;
+  --danger: #c93a3a;
+  --danger-hover: #d94b4b;
+}
+
+@theme inline {
+  --font-sans: 'IBM Plex Sans Variable', system-ui, sans-serif;
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-profit: var(--profit);
+  --color-profit-soft: var(--profit-soft);
+  --color-profit-fill: var(--profit-fill);
+  --color-score-full: var(--score-full);
+  --color-loss: var(--loss);
+  --color-loss-soft: var(--loss-soft);
+  --color-loss-fill: var(--loss-fill);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-padding-block: 5rem 9rem;
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  button:not(:disabled),
+  label:has(input:not(:disabled)),
+  select {
+    cursor: pointer;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand-ink);
+    outline-offset: 2px;
+  }
+  main:focus {
+    outline: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
